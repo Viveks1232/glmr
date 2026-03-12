@@ -51,17 +51,43 @@ export default function HeroCanvas({ scrollProgress }: HeroCanvasProps) {
 
   // ---------- pre-load all frames ----------
   useEffect(() => {
-    const imgs: HTMLImageElement[] = [];
-    for (let i = 1; i <= TOTAL_FRAMES; i++) {
-      const img = new Image();
-      const idx = i - 1;
-      img.onload = () => {
-        loadedRef.current[idx] = true;
-        if (idx === 0) drawFrame(0);
-      };
-      img.src = frameSrc(i);
-      imgs.push(img);
-    }
+    const imgs: HTMLImageElement[] = Array(TOTAL_FRAMES);
+    
+    // Prioritize first 10 frames for immediate visual feedback
+    const loadFrame = (i: number) => {
+      return new Promise<void>((resolve) => {
+        const img = new Image();
+        const idx = i - 1;
+        img.onload = () => {
+          loadedRef.current[idx] = true;
+          if (idx === currentFrameRef.current) drawFrame(idx);
+          resolve();
+        };
+        img.onerror = () => {
+          console.error(`Failed to load frame ${i}`);
+          resolve(); // Resolve anyway to not block
+        };
+        img.src = frameSrc(i);
+        imgs[idx] = img;
+      });
+    };
+
+    const loadAll = async () => {
+      // 1. Load the very first frame immediately
+      await loadFrame(1);
+      
+      // 2. Load the next 9 frames in parallel
+      const priorityFrames = [];
+      for (let i = 2; i <= 10; i++) priorityFrames.push(loadFrame(i));
+      await Promise.all(priorityFrames);
+
+      // 3. Load the rest in background
+      for (let i = 11; i <= TOTAL_FRAMES; i++) {
+        loadFrame(i); // don't await, just kick off
+      }
+    };
+
+    loadAll();
     imagesRef.current = imgs;
   }, [drawFrame]);
 

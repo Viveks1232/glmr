@@ -18,20 +18,30 @@ interface HeroTextOverlaysProps {
  */
 export default function HeroTextOverlays({ scrollProgress }: HeroTextOverlaysProps) {
   // ── opening headline ──────────────────────────────────────────────────────
-  const headlineOpacity = useTransform(scrollProgress, [0, 0.05, 0.28, 0.40], [0, 1, 1, 0]);
-  const headlineY       = useTransform(scrollProgress, [0, 0.05, 0.28, 0.40], [40, 0, 0, -40]);
+  const headlineOpacity = useTransform(scrollProgress, [0, 0.05, 0.25, 0.32], [0, 1, 1, 0]);
+  const headlineY       = useTransform(scrollProgress, [0, 0.05, 0.25, 0.32], [40, 0, 0, -40]);
 
   // ── CTA buttons ──────────────────────────────────────────────────────────
-  const ctaOpacity = useTransform(scrollProgress, [0, 0.08, 0.30, 0.40], [0, 1, 1, 0]);
-  const ctaY       = useTransform(scrollProgress, [0, 0.08, 0.30, 0.40], [30, 0, 0, -30]);
+  const ctaOpacity = useTransform(scrollProgress, [0, 0.08, 0.28, 0.35], [0, 1, 1, 0]);
+  const ctaY       = useTransform(scrollProgress, [0, 0.08, 0.28, 0.35], [30, 0, 0, -30]);
+
+  // ── stats section ────────────────────────────────────────────────────────
+  const statsOpacity = useTransform(scrollProgress, [0.38, 0.45, 0.60, 0.68], [0, 1, 1, 0]);
+  const statsY       = useTransform(scrollProgress, [0.38, 0.45, 0.60, 0.68], [40, 0, 0, -40]);
 
   // ── trust badges ─────────────────────────────────────────────────────────
-  const badgesOpacity = useTransform(scrollProgress, [0.35, 0.50, 0.75, 0.85], [0, 1, 1, 0]);
-  const badgesY       = useTransform(scrollProgress, [0.35, 0.50], [30, 0]);
+  const badgesOpacity = useTransform(scrollProgress, [0.72, 0.78, 0.88, 0.95], [0, 1, 1, 0]);
+  const badgesY       = useTransform(scrollProgress, [0.72, 0.78], [30, 0]);
 
   // ── mid-section tagline ───────────────────────────────────────────────────
-  const taglineOpacity = useTransform(scrollProgress, [0.55, 0.70, 0.85, 0.95], [0, 1, 1, 0]);
-  const taglineY       = useTransform(scrollProgress, [0.55, 0.70], [30, 0]);
+  const taglineOpacity = useTransform(scrollProgress, [0.96, 0.99], [0, 1]);
+  const taglineY       = useTransform(scrollProgress, [0.96, 0.99], [20, 0]);
+
+  const stats = [
+    { label: 'Project Growth', value: '250%' },
+    { label: 'Client Satisfaction', value: '4.9/5' },
+    { label: 'Automation Efficiency', value: '10x' },
+  ];
 
   const badges = [
     '1200+ Businesses Supported',
@@ -100,6 +110,25 @@ export default function HeroTextOverlays({ scrollProgress }: HeroTextOverlaysPro
         </button>
       </motion.div>
 
+      {/* ── Stats Section ── */}
+      <motion.div
+        style={{ opacity: statsOpacity, y: statsY }}
+        className="absolute inset-0 flex items-center justify-center pointer-events-none"
+      >
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center max-w-6xl mx-auto px-6">
+          {stats.map((stat, i) => (
+            <div key={i} className="flex flex-col items-center gap-2">
+              <span className="text-6xl md:text-8xl font-black text-gradient drop-shadow-[0_0_20px_rgba(122,95,255,0.3)]">
+                {stat.value}
+              </span>
+              <span className="text-xl md:text-2xl font-medium text-white/70 uppercase tracking-widest px-4 py-1 border-y border-white/10">
+                {stat.label}
+              </span>
+            </div>
+          ))}
+        </div>
+      </motion.div>
+
       {/* ── Trust Badges ── */}
       <motion.div
         style={{ opacity: badgesOpacity, y: badgesY }}
@@ -121,7 +150,7 @@ export default function HeroTextOverlays({ scrollProgress }: HeroTextOverlaysPro
       {/* ── Mid tagline ── */}
       <motion.div
         style={{ opacity: taglineOpacity, y: taglineY }}
-        className="relative text-center max-w-3xl mx-auto mt-[-15vh]"
+        className="absolute bottom-24 text-center w-full"
       >
         <p className="text-3xl md:text-5xl font-black tracking-tight text-white leading-tight">
           Your Growth.{' '}
@@ -134,3 +163,4 @@ export default function HeroTextOverlays({ scrollProgress }: HeroTextOverlaysPro
     </div>
   );
 }
+
