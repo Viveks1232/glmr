@@ -1,0 +1,40 @@
+/* =====================================================
+   Hero Section – scroll-driven image sequence styles
+   ===================================================== */
+
+/* The outer scroll container */
+#home {
+  position: relative;
+}
+
+/* Sticky viewport */
+#home > .hero-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Canvas covers the entire sticky viewport */
+#home canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Scroll-progress indicator (thin line at top) */
+.hero-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #7A5FFF, #00E5FF);
+  z-index: 100;
+  transform-origin: left center;
+  pointer-events: none;
+  will-change: transform;
+}
